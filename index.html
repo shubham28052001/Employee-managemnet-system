@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #333;
+        }
+
+        .main {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .upper_part {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+        }
+
+        .upper_part button {
+            background: white;
+            color: #2563eb;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .upper_part button:hover {
+            background: #dbeafe;
+        }
+
+        .down_part {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .employee_list,
+        .employee_info {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .employee_list {
+            width: 30%;
+        }
+
+        .employee_info {
+            width: 70%;
+        }
+
+        .employee_list h2,
+        .employee_info h2 {
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        form {
+            position: fixed;
+            width: 420px;
+            max-width: 95%;
+            left: 50%;
+            top: -800px;
+            transform: translateX(-50%);
+            background: white;
+            padding: 5px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+            transition: .4s;
+            z-index: 100;
+        }
+
+        form.active {
+            top: 0px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: .3s;
+        }
+
+        form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, .4);
+        }
+
+        form button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px) {
+
+            .upper_part {
+                padding: 20px;
+            }
+
+            .upper_part h1 {
+                font-size: 22px;
+            }
+
+            .down_part {
+                flex-direction: column;
+            }
+
+            .employee_list,
+            .employee_info {
+                width: 100%;
+            }
+
+            form {
+                width: 90%;
+            }
+        }
+
+        .card {
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            background-color: #76787d;
+            color: white;
+        }
+
+        .employee-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2563eb;
+        }
+
+        .employee-details h3 {
+            color: #2563eb;
+            font-size: 24px;
+        }
+
+        .info-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .info-row span {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-row p {
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="upper_part">
+            <h1>Employee Management System</h1>
+            <button class="btn">Add Employee</button>
+        </div>
+
+        <div class="down_part">
+            <div class="employee_list">
+                <h2>Employee List</h2>
+            </div>
+
+            <div class="employee_info">
+                <h2>Employee Info</h2>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <form>
+            <label for="firstname">firstname</label>
+            <input id="firstname" type="text" placeholder="firstname" required>
+            <label for="lastname">lastname</label>
+            <input id="lastname" type="text" placeholder="lastname" required>
+
+            <label for="imageUrl">Profile Image URL</label>
+            <input type="text" id="imageUrl" placeholder="Paste image URL">
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email">
+
+            <label for="Phone number">phone number</label>
+            <input id="phonenumber" type="text" placeholder="phone number">
+
+            <label for="salary">Salary</label>
+            <input id="salary" type="text" placeholder="salary">
+
+            <label for="Address">Address</label>
+            <input id="Address" type="text" placeholder="Address">
+
+            <label for="date">Date of birth</label>
+            <input id="date" type="date">
+
+            <button id="submitbtn" type="submit">Save Employee</button>
+        </form>
+
+    </div>
+
+    <script>
+        const btn = document.querySelector(".btn");
+        const employeeList = document.querySelector(".employee_list");
+        const employeeinfo = document.querySelector(".employee_info");
+        const form = document.querySelector("form");
+        const firstname = document.querySelector("#firstname");
+        const lastname = document.querySelector("#lastname");
+        const imageUrl = document.querySelector("#imageUrl");
+        const email = document.querySelector("#email");
+        const phonenumber = document.querySelector("#phonenumber");
+        const salary = document.querySelector("#salary");
+        const Address = document.querySelector("#Address");
+        const date = document.querySelector("#date");
+        const employee = JSON.parse(localStorage.getItem("employee")) || [];
+        let selectedIndex = null;
+
+
+        btn.addEventListener("click", (e) => {
+            if (form.classList.contains("active")) {
+                form.classList.remove("active")
+                btn.textContent = "Add Employee";
+            } else {
+                form.classList.add("active");
+                btn.textContent = "Close";
+            }
+        });
+
+
+        function addd() {
+            employeeList.innerHTML = "<h2>Employee List</h2>";
+            employee.forEach((emp, index) => {
+                employeeList.innerHTML +=
+                    `<div class="card" onclick={showEmployee(${index})}>
+                    <h3>${emp.firstname} ${emp.lastname}</h3>
+                    <button onclick='Deletebtn(${index}); event.stopPropagation()'>DELETE</button>
+            </div>`
+            })
+        }
+
+        function showEmployee(index) {
+            selectedIndex = index
+            const emp = employee[selectedIndex];
+            employeeinfo.innerHTML = `
+        <h2>Employee Info</h2>
+
+        <div class="employee-details">
+            <img class="profile-img" src="${emp.imageUrl || "https://plus.unsplash.com/premium_photo-1739786996060-2769f1ded135?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"}" alt="${emp.firstname}">
+
+            <h3>${emp.firstname} ${emp.lastname}</h3>
+
+            <div class="info-row">
+                <span>Email</span>
+                <p>${emp.email}</p>
+            </div>
+
+            <div class="info-row">
+                <span>Phone</span>
+                <p>${emp.phonenumber}</p>
+            </div>
+
+            <div class="info-row">
+                <span>Salary</span>
+                <p>₹${emp.salary}</p>
+            </div>
+
+            <div class="info-row">
+                <span>Address</span>
+                <p>${emp.Address}</p>
+            </div>
+
+            <div class="info-row">
+                <span>Date of Birth</span>
+                <p>${emp.dob}</p>
+            </div>
+        </div>
+    `;
+        }
+
+        function Deletebtn(index) {
+            employee.splice(index, 1);
+            localStorage.setItem("employee", JSON.stringify(employee));
+            addd();
+
+            if (selectedIndex === index) {
+                employeeinfo.innerHTML = "<h2>Employee Info</h2>";
+                selectedIndex = null;
+            } else if (selectedIndex > index) {
+                selectedIndex--;
+            }
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const user = {
+                firstname: firstname.value,
+                lastname: lastname.value,
+                imageUrl: imageUrl.value,
+                email: email.value,
+                phonenumber: phonenumber.value,
+                salary: salary.value,
+                Address: Address.value,
+                dob: date.value
+            }
+            employee.push(user);
+            localStorage.setItem("employee", JSON.stringify(employee))
+            addd();
+            console.log(employee);
+            form.reset();
+            form.classList.remove("active");
+            btn.textContent = "Add Employee";
+        });
+
+
+        window.onload = () => {
+            addd();
+        };
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
